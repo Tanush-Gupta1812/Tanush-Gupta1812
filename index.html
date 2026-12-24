@@ -1,1266 +1,2193 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanush Gupta &mdash; Autonomous Robotics, Edge AI &amp; Full-Stack Systems</title>
-  <meta name="description" content="Portfolio of Tanush Gupta — Systems and robotics engineer building autonomous robotics, edge perception (kalAI), and full-stack software from silicon to software." />
-  <meta name="keywords" content="Tanush Gupta, Autonomous Robotics, Edge AI, kalAI, Computer Vision, Full-Stack Developer, React, Django, Python, Flutter, C++" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tanush Gupta | Automation, Robotics, Edge AI &amp; Full-Stack Systems</title>
+  <meta name="description" content="Portfolio of Tanush Gupta, B.Tech Automation and Robotics student at NIMS University Rajasthan (2026-2030) and Founder of Kalor Tech (kalAI, live on Google Play). Building autonomous UAV systems (RESQDRONE), full-stack platforms, 3D CAD, and visual media." />
+  <meta property="og:title" content="Tanush Gupta | Robotics, AI &amp; Full-Stack Engineer" />
+  <meta property="og:description" content="Founder of Kalor Tech (kalAI) and creator of RESQDRONE. Open to remote Full-Stack &amp; Software Engineering internships." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="theme-color" content="#0a0a0d" />
 
-  <!-- Fonts: Geist & Geist Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Official charles-liquid-glass frost veil for live translucent UI -->
+  <link rel="stylesheet" href="kit/frost.css" />
+
+  <!-- Immediate theme resolution before first paint (system theme default + user override) -->
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('tg-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch {}
+    })();
+  </script>
+
+  <!-- Modern Three.js ESM Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+      }
+    }
+  </script>
 
   <style>
-    /* -------------------------------------------------------------
-       DESIGN TOKENS: GRAPHITE NEUTRAL RAMP & 4PX SPACING SYSTEM
-       ------------------------------------------------------------- */
+    /* =====================================================================
+       DESIGN TOKENS: Adaptive Light / Dark (System-First)
+       Quiet neutral ramp, hairline depth, one optical accent
+       ===================================================================== */
     :root {
-      --bg-dark: #0a0a0d;
-      --bg-surface: #101014;
-      --bg-card: #15151b;
-      --bg-raised: #1c1c24;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      
-      --text-primary: #ededed;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
+      color-scheme: light dark;
 
-      --accent: #f59e0b;
-      --accent-emerald: #10b981;
-      --accent-cyan: #06b6d4;
+      /* Light mode default */
+      --bg: #f5f5f7;
+      --bg-subtle: #ebebf0;
+      --surface: #ffffff;
+      --surface-elevated: rgba(255, 255, 255, 0.78);
+      --surface-glass: rgba(255, 255, 255, 0.56);
+      --glass-edge: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
 
-      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
-      --font-body: 'Inter', sans-serif;
+      --ink: #111113;
+      --ink-secondary: #4e4e56;
+      --ink-muted: #6c6c75;
 
-      --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
+      --hairline: rgba(17, 17, 19, 0.09);
+      --hairline-strong: rgba(17, 17, 19, 0.16);
+
+      --accent: #0071e3;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --positive: #15803d;
+      --positive-soft: rgba(21, 128, 61, 0.11);
+
+      --sheen: rgba(255, 255, 255, 0.65);
+      --canvas-glow-1: transparent;
+      --canvas-glow-2: transparent;
+
+      /* Type */
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+      /* Shape scale */
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-xl: 28px;
+      --r-pill: 999px;
+
+      /* Motion */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast: 140ms;
+      --t-med: 240ms;
+      --t-slow: 480ms;
+
+      --gutter: clamp(16px, 3vw, 40px);
+      --max-w: 1280px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #09090b;
+        --bg-subtle: #111115;
+        --surface: #121216;
+        --surface-elevated: rgba(24, 24, 30, 0.78);
+        --surface-glass: rgba(20, 20, 26, 0.56);
+        --glass-edge: rgba(255, 255, 255, 0.16);
+        --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.35);
+
+        --ink: #f5f5f7;
+        --ink-secondary: #a8a8b2;
+        --ink-muted: #84848f;
+
+        --hairline: rgba(255, 255, 255, 0.09);
+        --hairline-strong: rgba(255, 255, 255, 0.18);
+
+        --accent: #2997ff;
+        --accent-ink: #07090d;
+        --accent-soft: rgba(41, 151, 255, 0.14);
+        --positive: #34d399;
+        --positive-soft: rgba(52, 211, 153, 0.14);
+
+        --sheen: transparent;
+        --canvas-glow-1: transparent;
+        --canvas-glow-2: transparent;
+      }
     }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090b;
+      --bg-subtle: #111115;
+      --surface: #121216;
+      --surface-elevated: rgba(24, 24, 30, 0.78);
+      --surface-glass: rgba(20, 20, 26, 0.56);
+      --glass-edge: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.35);
+
+      --ink: #f5f5f7;
+      --ink-secondary: #a8a8b2;
+      --ink-muted: #84848f;
+
+      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline-strong: rgba(255, 255, 255, 0.18);
+
+      --accent: #2997ff;
+      --accent-ink: #07090d;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+      --positive: #34d399;
+      --positive-soft: rgba(52, 211, 153, 0.14);
+
+      --sheen: rgba(255, 255, 255, 0.08);
+      --canvas-glow-1: rgba(41, 151, 255, 0.11);
+      --canvas-glow-2: rgba(255, 255, 255, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
-      color-scheme: dark;
-      background-color: var(--bg-dark);
-      color: var(--text-primary);
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
       font-family: var(--font-sans);
-      text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      transition: background-color 280ms var(--ease), color 280ms var(--ease);
     }
 
     body {
-      overflow-x: hidden;
-      line-height: 1.5;
-      background-color: var(--bg-dark);
-      position: relative;
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
     }
 
-    /* Subtle architectural canvas grid */
-    .canvas-grid-bg {
-      position: fixed;
-      inset: 0;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 32px 32px;
-      pointer-events: none;
-      z-index: 0;
-    }
+    h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+    img { display: block; max-width: 100%; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 140ms var(--ease-unslop);
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      font-family: inherit;
-      color: inherit;
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     ::selection {
-      background: rgba(245, 158, 11, 0.25);
-      color: #fff;
+      background: var(--accent-soft);
+      color: var(--ink);
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-dark);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272a;
-      border-radius: 4px;
-    }
+    /* Quiet solid neutral canvas (no decorative glow blobs) */
+    .ambient-bg { display: none; }
+    .cursor-aura { display: none; }
 
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 28px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Top Announcement Bar */
-    .top-bar {
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(10, 10, 13, 0.85);
-      backdrop-filter: blur(12px);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      padding: 8px 0;
-      position: sticky;
+    /* Whole-page Liquid Glass Prism Cursor Circle
+       Clear center (true), radial rim bend with RGB chromatic split (red most, blue least) */
+    .prism-cursor {
+      position: fixed;
       top: 0;
+      left: 0;
+      width: 84px;
+      height: 84px;
+      margin-left: -42px;
+      margin-top: -42px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 180;
+      opacity: 0;
+      transform: translate3d(-160px, -160px, 0);
+      background: transparent;
+      -webkit-backdrop-filter: url(#prism-lens-filter);
+      backdrop-filter: url(#prism-lens-filter);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.48),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.22),
+        0 10px 28px rgba(0, 0, 0, 0.14);
+      transition: opacity 200ms var(--ease), width 240ms var(--ease), height 240ms var(--ease), margin 240ms var(--ease);
+      will-change: transform;
+      overflow: hidden;
+    }
+    .prism-cursor::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.28) 0%, transparent 38%);
+      pointer-events: none;
+    }
+    .prism-cursor.is-hover {
+      width: 98px;
+      height: 98px;
+      margin-left: -49px;
+      margin-top: -49px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      body.has-pointer .cursor-aura { opacity: 0.55; }
+      body.has-pointer .prism-cursor { opacity: 1; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .prism-cursor { display: none; }
+    }
+
+    .wrap {
+      width: min(100%, var(--max-w));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       FLOATING TRANSLUCENT NAVIGATION (Apple frosted material)
+       ===================================================================== */
+    .nav-shell {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      inset-inline: 0;
       z-index: 100;
-    }
-    .top-bar-inner {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      justify-content: center;
+      padding-inline: 16px;
+      pointer-events: none;
     }
-    .status-badge {
+
+    .nav-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 52px;
+      padding: 6px 8px 6px 14px;
+      border-radius: var(--r-pill);
+      background: var(--surface-glass);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--hairline);
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        var(--glass-shadow);
+      transition: background-color var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
+      max-width: min(100%, 880px);
+      width: 100%;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      padding-right: 8px;
+    }
+    .nav-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      flex: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-inline: auto;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 7px 12px;
+      border-radius: var(--r-pill);
+      white-space: nowrap;
+      transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+      background: var(--hairline);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--ink-secondary);
+      transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), transform 100ms ease-out;
+    }
+    .icon-btn:hover {
+      color: var(--ink);
+      background: var(--hairline);
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn svg { width: 17px; height: 17px; }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: opacity var(--t-fast) var(--ease), transform 100ms ease-out;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+    .nav-cta:active { transform: scale(0.96); }
+
+    .nav-menu-btn { display: none; }
+
+    /* Mobile sheet */
+    .mobile-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      padding: 20px var(--gutter) 36px;
+      background: var(--surface-elevated);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(28px) saturate(180%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+    }
+    .mobile-sheet.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .mobile-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mobile-sheet-links {
+      margin-top: 40px;
+      display: grid;
+      gap: 6px;
+    }
+    .mobile-sheet-links a {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mobile-sheet-social {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       BUTTONS (WCAG AA contrast, single-line, tactile press)
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--r-pill);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform 100ms ease-out, opacity var(--t-fast) var(--ease);
+      will-change: transform;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      background: var(--surface-glass);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 var(--glass-edge);
+    }
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+
+    /* =====================================================================
+       HERO — Rich, Balanced Editorial Composition + Portrait Glass Card
+       ===================================================================== */
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px 0 40px;
+      gap: clamp(28px, 4vw, 44px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-    }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      flex-shrink: 0;
-    }
-    #live-clock {
-      font-variant-numeric: tabular-nums;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      background: var(--surface-glass);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
     }
 
-    /* Navbar */
-    .site-header {
-      position: sticky;
-      top: 33px;
-      z-index: 90;
-      background: rgba(10, 10, 13, 0.75);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
+    .hero-headline {
+      font-family: var(--font-sans);
+      font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      max-width: 14ch;
     }
-    .header-inner {
+    .hero-headline .dim {
+      display: block;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .hero-prism-sub {
+      font-size: clamp(1rem, 1.28vw, 1.14rem);
+      font-weight: 400;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      max-width: 48ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .hero-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .social-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color var(--t-fast) var(--ease);
+    }
+    .social-inline:hover { color: var(--accent); }
+    .social-inline svg { width: 15px; height: 15px; }
+
+    /* Right Column: Clean Frosted Flagship Stack (zero cartoon avatar) */
+    .hero-showcase {
+      display: grid;
+      gap: 14px;
+      width: 100%;
+    }
+    .hero-project-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 22px 24px;
+      border-radius: var(--r-lg);
+      background: var(--surface-glass);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+      transition: transform 220ms var(--ease), border-color 220ms var(--ease), background-color 220ms var(--ease);
+    }
+    .hero-project-pill:hover {
+      border-color: var(--hairline-strong);
+      background: var(--surface-elevated);
+    }
+    .hero-pill-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
     }
-    .brand-wrap {
+    .hero-project-pill h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .hero-project-pill p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    /* Compact factual strip grounding the hero bottom */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+    .hero-stat {
+      padding: 16px 18px;
+      border-radius: var(--r-md);
+      background: var(--surface-glass);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 var(--glass-edge);
+      transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+    }
+    .hero-stat:hover {
+      border-color: var(--hairline-strong);
+      background: var(--surface);
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .hero-stat span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .hud-chip {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      font-size: 0.95rem;
+      padding: 10px 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-glass);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 var(--glass-edge);
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+    .hud-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--positive);
+      flex: none;
+    }
+
+    /* =====================================================================
+       SECTION RHYTHM
+       ===================================================================== */
+    .section {
+      padding: clamp(68px, 9vw, 116px) 0;
+    }
+
+    .section-head {
+      max-width: 56ch;
+      margin-bottom: clamp(32px, 4.5vw, 52px);
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    /* Scroll reveal (compositor only: transform + opacity) */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+    }
+    .reveal.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Calm hairline card (depth from surface steps, zero glow sheen) */
+    .glass-card {
+      position: relative;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      transition: border-color var(--t-med) var(--ease), background-color var(--t-med) var(--ease);
+    }
+    @media (hover: hover) {
+      .glass-card:hover {
+        border-color: var(--hairline-strong);
+      }
+    }
+
+    /* =====================================================================
+       SELECTED WORK — Flagship Engineering Showcases
+       ===================================================================== */
+    .work-stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .work-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      min-height: 410px;
+    }
+
+    .work-content {
+      padding: clamp(24px, 3.6vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .work-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-weight: 500;
+    }
+
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .work-title {
+      margin-top: 14px;
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .work-summary {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    .work-highlights {
+      margin-top: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .work-highlights li {
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .work-highlights li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .spec-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+    .spec-line strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .spec-groups {
+      display: grid;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+    }
+    .spec-group {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 8px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .spec-group dt {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .spec-group dd {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    @media (max-width: 520px) {
+      .spec-group { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Visual side of work cards */
+    .work-visual {
+      position: relative;
+      background: var(--bg-subtle);
+      border-left: 1px solid var(--hairline);
+      min-height: 300px;
+      overflow: hidden;
+    }
+
+    .work-visual-drone {
+      cursor: grab;
+    }
+    .work-visual-drone:active { cursor: grabbing; }
+    .work-visual canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* kalAI live architecture panel (clean layered glass visual, not fake terminal slop) */
+    .kalai-stage {
+      height: 100%;
+      padding: clamp(24px, 3vw, 32px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      background: var(--bg-subtle);
+    }
+    .kalai-layer {
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      box-shadow: inset 0 1px 0 var(--glass-edge);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: transform 220ms var(--ease), border-color 220ms var(--ease);
+    }
+    .kalai-layer:hover {
+      transform: translateX(4px);
+      border-color: var(--hairline-strong);
+    }
+    .kalai-layer strong {
+      display: block;
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: -0.01em;
     }
-    .brand-mark {
-      width: 24px;
-      height: 24px;
-      border-radius: 4px;
-      background: #1c1c24;
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .kalai-layer span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .kalai-layer code {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-    .nav-menu a {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      transition: color 140ms var(--ease-unslop);
-    }
-    .nav-menu a:hover {
-      color: var(--text-primary);
-    }
-    .nav-idx {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-right: 4px;
-    }
-    .header-cta-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Buttons */
-    .btn {
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      padding: 8px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-      transition: background-color 140ms var(--ease-unslop), border-color 140ms var(--ease-unslop), transform 100ms var(--ease-unslop);
-    }
-    .btn:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-raised);
-    }
-    .btn:active {
-      transform: scale(0.98);
-    }
-    .btn-primary {
-      background-color: #ededed;
-      color: #0a0a0d;
-      border-color: #ededed;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-    .btn-primary:hover {
-      background-color: #ffffff;
-      border-color: #ffffff;
-    }
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.75rem;
-      border-radius: 6px;
-    }
-    .btn-lg {
-      padding: 12px 20px;
-      font-size: 0.88rem;
-      border-radius: 8px;
-    }
-    .hamburger-btn {
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      padding: 6px;
-    }
-    .hamburger-btn span {
-      width: 20px;
-      height: 1.5px;
-      background: var(--text-primary);
-    }
-
-    /* Mobile Drawer */
-    .mobile-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 100%;
-      max-width: 300px;
-      height: 100vh;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-subtle);
-      z-index: 200;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      transform: translateX(100%);
-      transition: transform 220ms var(--ease-unslop);
-    }
-    .mobile-drawer.open {
-      transform: translateX(0);
-    }
-    .drawer-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(4px);
-      z-index: 199;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms var(--ease-unslop);
-    }
-    .drawer-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* -------------------------------------------------------------
-       HERO: CLEAN STATIC EDITORIAL SPLIT
-       ------------------------------------------------------------- */
-    .hero-split {
-      padding: 72px 0 60px;
-      position: relative;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .hero-tagline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-    .hero-headline {
-      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
-      font-weight: 600;
-      line-height: 1.04;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 24px;
-    }
-    .hero-headline .serif-dim {
-      color: var(--text-secondary);
-      font-weight: 400;
-    }
-    .hero-description {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      max-width: 580px;
-      margin-bottom: 36px;
-    }
-    .hero-buttons {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Right Column: Hero Visual Card */
-    .hero-visual-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      background: var(--bg-surface);
-      aspect-ratio: 4 / 3.8;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
-    }
-    .card-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(18, 18, 24, 0.8);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-    .card-topbar-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      margin-right: 6px;
-    }
-    .visual-content-space {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 24px;
-      position: relative;
-      background: var(--bg-dark);
-    }
-    .telemetry-node-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      background: var(--bg-card);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .telemetry-node-title {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 11px;
       color: var(--accent);
-      display: flex;
-      justify-content: space-between;
-    }
-    .telemetry-metric-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-    .metric-subval {
-      font-size: 0.65rem;
-      color: var(--text-muted);
+      white-space: nowrap;
     }
 
-    /* -------------------------------------------------------------
-       SECTION CONTENT
-       ------------------------------------------------------------- */
-    .section-wrap {
-      padding: 88px 0;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 48px;
-    }
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .section-h2 {
-      font-size: clamp(1.8rem, 3.4vw, 2.8rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-    .section-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      max-width: 420px;
-      text-align: right;
-    }
-
-    .case-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      background: var(--bg-surface);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      margin-bottom: 32px;
-      transition: border-color 140ms var(--ease-unslop);
-    }
-    .case-card:hover {
-      border-color: var(--border-strong);
-    }
-    .case-body {
-      padding: clamp(24px, 4vw, 40px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .case-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-    .case-tag {
-      border: 1px solid var(--border-subtle);
-      padding: 2px 8px;
-      border-radius: 4px;
-      color: var(--text-secondary);
-    }
-    .case-title {
-      font-size: clamp(1.5rem, 2.4vw, 2rem);
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-    .case-summary {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      margin-bottom: 24px;
-    }
-    .case-specs-deck {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding: 16px 0;
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 24px;
-      font-variant-numeric: tabular-nums;
-    }
-    .spec-item-label {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .spec-item-val {
-      font-size: 0.86rem;
-      color: var(--text-primary);
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-    }
-    .case-blueprint-side {
-      background: #0d0d12;
-      border-left: 1px solid var(--border-subtle);
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .blueprint-terminal {
-      border: 1px dashed var(--border-subtle);
-      border-radius: 8px;
-      padding: 20px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      background: rgba(18, 18, 24, 0.4);
-    }
-
-    /* Secondary Projects Grid */
-    .sec-projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-    .sec-project-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      background: var(--bg-surface);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 140ms var(--ease-unslop);
-    }
-    .sec-project-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    /* Bento Grid */
+    /* =====================================================================
+       CAPABILITIES & WORKBENCH — Asymmetric Bento (5 cells, zero gaps)
+       Includes integrated 3D CAD assembly inside Siemens Design Center tile
+       ===================================================================== */
     .bento-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .bento-cell {
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      background: var(--bg-surface);
-      padding: 28px;
-    }
-    .bento-cell.span-2 {
-      grid-column: span 2;
-    }
-    .bento-idx {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-    .bento-h3 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .bento-p {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-    .bento-checklist {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-    }
-    .bento-checklist li::before {
-      content: '— ';
-      color: var(--text-muted);
-    }
-
-    /* Process 4-step */
-    .process-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 16px;
     }
-    .process-card {
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      background: var(--bg-surface);
-      padding: 24px;
+
+    .bento-cell {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .bento-7 { grid-column: span 7; }
+    .bento-5 { grid-column: span 5; }
+    .bento-6 { grid-column: span 6; }
+    .bento-12 { grid-column: span 12; }
+
+    .bento-cell h3 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    .bento-cell p {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
     }
 
-    /* Timeline */
-    .timeline-list {
-      border-top: 1px solid var(--border-subtle);
-    }
-    .timeline-row {
+    .bento-cad {
       display: grid;
-      grid-template-columns: 200px 1.5fr 1fr;
-      gap: 24px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--border-subtle);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      padding: 0;
+      min-height: 270px;
+    }
+    .bento-cad-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .bento-cad-visual {
+      position: relative;
+      min-height: 220px;
+      background: var(--bg-subtle);
+      border-left: 1px solid var(--hairline);
+    }
+    .bento-cad-visual canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    /* Contact */
-    .contact-box {
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .lang-pill small {
+      color: var(--ink-muted);
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    /* =====================================================================
+       CREDENTIALS, EDUCATION & HACKATHONS (Clean hairline editorial list)
+       ===================================================================== */
+    .cred-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      background: var(--bg-surface);
-      padding: clamp(28px, 4vw, 56px);
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
     }
 
-    /* Site Footer */
-    .site-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 32px 0 48px;
+    .edu-card {
+      padding: 28px;
+    }
+    .edu-date {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .edu-school {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    .edu-degree {
+      margin-top: 4px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+    .edu-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 20px 0;
+    }
+    .hackathon-list {
+      display: grid;
+      gap: 16px;
+    }
+    .hackathon-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .hackathon-item span {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .cert-list {
+      border-top: 1px solid var(--hairline);
+    }
+    .cert-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px 20px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .cert-row h3 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .cert-row p {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .cert-meta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .cert-link {
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cert-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* =====================================================================
+       CONTACT & FOOTER
+       ===================================================================== */
+    .contact-shell {
+      padding: clamp(28px, 4.5vw, 52px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 5vw, 64px);
+    }
+
+    .contact-channels {
+      margin-top: 24px;
+      display: grid;
+      gap: 10px;
+    }
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color var(--t-fast) var(--ease), transform 120ms ease-out;
+    }
+    .channel-row:hover {
+      border-color: var(--hairline-strong);
+      background: var(--surface);
+    }
+    .channel-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .channel-left svg { width: 16px; height: 16px; color: var(--ink-muted); flex: none; }
+    .channel-left span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .channel-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    }
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field textarea { min-height: 112px; resize: vertical; }
+    .form-status {
+      font-size: 13px;
+      color: var(--positive);
+      min-height: 18px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 0 40px;
+      margin-top: 40px;
     }
     .footer-inner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
     }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--ink); }
 
     /* Toast */
-    .toast-pill {
+    .toast {
       position: fixed;
       bottom: 24px;
-      right: 24px;
-      background: var(--bg-raised);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 8px 16px;
-      border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      z-index: 9999;
+      left: 50%;
+      transform: translate3d(-50%, 16px, 0);
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 180ms var(--ease-unslop), transform 180ms var(--ease-unslop);
       pointer-events: none;
+      transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+      z-index: 200;
     }
-    .toast-pill.show {
+    .toast.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(-50%, 0, 0);
     }
 
-    @media (max-width: 960px) {
+    /* =====================================================================
+       RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 980px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .case-card { grid-template-columns: 1fr; }
-      .case-blueprint-side { border-left: none; border-top: 1px solid var(--border-subtle); }
-      .bento-grid { grid-template-columns: 1fr; }
-      .bento-cell.span-2 { grid-column: span 1; }
-      .process-row { grid-template-columns: repeat(2, 1fr); }
-      .timeline-row { grid-template-columns: 1fr; gap: 8px; }
-      .contact-box { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .work-card { grid-template-columns: 1fr; }
+      .work-visual { border-left: 0; border-top: 1px solid var(--hairline); min-height: 290px; }
+      .bento-7, .bento-5, .bento-6 { grid-column: span 12; }
+      .bento-cad { grid-template-columns: 1fr; }
+      .bento-cad-visual { border-left: 0; border-top: 1px solid var(--hairline); min-height: 240px; }
+      .cred-grid { grid-template-columns: 1fr; }
+      .contact-shell { grid-template-columns: 1fr; }
     }
-    @media (max-width: 640px) {
-      .nav-menu, .header-cta-group .btn-primary { display: none; }
-      .hamburger-btn { display: flex; }
-      .sec-projects-grid { grid-template-columns: 1fr; }
-      .process-row { grid-template-columns: 1fr; }
-      .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .section-desc { text-align: left; }
+
+    @media (max-width: 720px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+      .hero { padding-top: 84px; min-height: auto; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .cert-row { grid-template-columns: 1fr; }
+      .cert-meta { align-items: flex-start; text-align: left; }
+    }
+
+    /* =====================================================================
+       ACCESSIBILITY — Reduced Motion & Transparency
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .cursor-aura, .prism-cursor { display: none; }
+      .glass-card::before { display: none; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .nav-pill, .hud-chip, .btn-secondary, .kalai-layer, .mobile-sheet {
+        background: var(--surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
-  <div class="canvas-grid-bg"></div>
+  <!-- Whole-page Liquid Glass Prism Cursor Circle -->
+  <div class="prism-cursor" id="prismCursor" aria-hidden="true"></div>
 
-  <!-- Top Announcement Bar -->
-  <aside class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="status-badge">
-        <span class="status-dot"></span>
-        <span>Available for autonomous robotics, edge perception R&amp;D, and systems engineering</span>
-      </div>
-      <div>
-        <span style="color: var(--text-muted);">Current local time:</span>
-        <span id="live-clock" style="color: var(--text-primary); margin-left: 4px;">IST --:--:--</span>
-      </div>
-    </div>
-  </aside>
+  <!-- True radial convex prism lens SVG filter (map image populated by JS canvas) -->
+  <svg width="0" height="0" style="position:fixed;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="prism-lens-filter" x="0%" y="0%" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feImage id="prismMapImg" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="dispMap" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="0.28" xChannelSelector="R" yChannelSelector="G" result="dispR" />
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="0.18" xChannelSelector="R" yChannelSelector="G" result="dispG" />
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+        <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="0.09" xChannelSelector="R" yChannelSelector="G" result="dispB" />
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+        <feBlend in="r" in2="g" mode="screen" result="rg" />
+        <feBlend in="rg" in2="b" mode="screen" />
+      </filter>
+    </defs>
+  </svg>
 
-  <!-- Mobile Drawer Overlay -->
-  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleMobileNav(false)"></div>
-  <aside class="mobile-drawer" id="mobileDrawer">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span class="brand-wrap"><span class="brand-mark">TG</span> Tanush Gupta</span>
-      <button onclick="toggleMobileNav(false)" style="font-size:1.2rem; color:var(--text-muted);">&times;</button>
-    </div>
-    <nav style="display:flex; flex-direction:column; gap:16px; margin-top:20px;">
-      <a href="#work" onclick="toggleMobileNav(false)"><span class="nav-idx">01</span> Selected work</a>
-      <a href="#capabilities" onclick="toggleMobileNav(false)"><span class="nav-idx">02</span> Capabilities</a>
-      <a href="#process" onclick="toggleMobileNav(false)"><span class="nav-idx">03</span> Process</a>
-      <a href="#experience" onclick="toggleMobileNav(false)"><span class="nav-idx">04</span> Experience</a>
-      <a href="#contact" onclick="toggleMobileNav(false)"><span class="nav-idx">05</span> Contact</a>
-    </nav>
-    <div style="margin-top:auto;">
-      <a href="mailto:gupta.tanush18@gmail.com" class="btn btn-primary" style="width:100%; justify-content:center;">Initiate inquiry &rarr;</a>
-    </div>
-  </aside>
-
-  <!-- Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand-wrap">
-        <div class="brand-mark">TG</div>
+  <!-- Floating Translucent Glass Navigation -->
+  <header class="nav-shell">
+    <div class="nav-pill">
+      <a class="nav-brand" href="#top">
+        <span class="nav-mark" aria-hidden="true">TG</span>
         <span>Tanush Gupta</span>
       </a>
 
-      <nav>
-        <ul class="nav-menu">
-          <li><a href="#work"><span class="nav-idx">01</span> Work</a></li>
-          <li><a href="#capabilities"><span class="nav-idx">02</span> Capabilities</a></li>
-          <li><a href="#process"><span class="nav-idx">03</span> Process</a></li>
-          <li><a href="#experience"><span class="nav-idx">04</span> Experience</a></li>
-          <li><a href="#contact"><span class="nav-idx">05</span> Contact</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-cta-group">
-        <button class="btn btn-sm" onclick="copyEmailToClipboard()">
-          <span style="color:var(--accent);">&#9679;</span>
-          <span id="copyEmailBtnText">Copy email</span>
+      <div class="nav-actions">
+        <a class="icon-btn" href="https://github.com/Tanush-Gupta1812" target="_blank" rel="noopener" aria-label="GitHub profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/tanush-gupta-865054413/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        </a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch light or dark theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a href="#contact" class="btn btn-primary btn-sm">Get in touch</a>
-        <button class="hamburger-btn" onclick="toggleMobileNav(true)" aria-label="Toggle navigation menu">
-          <span></span><span></span><span></span>
+        <a class="nav-cta" href="#contact">Get in touch</a>
+        <button class="icon-btn nav-menu-btn" id="menuOpenBtn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- HERO: CLEAN STATIC EDITORIAL SPLIT -->
-    <section class="hero-split">
-      <div class="container hero-grid">
-        
-        <!-- Left Content -->
-        <div>
-          <div class="hero-tagline">
-            <span>// Systems architecture</span>
-            <span>&middot;</span>
-            <span style="color:var(--accent);">Autonomous Systems R&amp;D</span>
-          </div>
+  <!-- Mobile Navigation Sheet -->
+  <div class="mobile-sheet" id="mobileSheet" aria-hidden="true">
+    <div class="mobile-sheet-head">
+      <span class="nav-brand">
+        <span class="nav-mark" aria-hidden="true">TG</span>
+        <span>Tanush Gupta</span>
+      </span>
+      <button class="icon-btn" id="menuCloseBtn" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-sheet-links" aria-label="Mobile">
+      <a href="#work" data-close-sheet>Work</a>
+      <a href="#capabilities" data-close-sheet>Capabilities</a>
+      <a href="#credentials" data-close-sheet>Credentials</a>
+      <a href="#contact" data-close-sheet>Contact</a>
+    </nav>
+    <div class="mobile-sheet-social">
+      <a class="btn btn-secondary btn-sm" href="https://github.com/Tanush-Gupta1812" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/tanush-gupta-865054413/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-primary btn-sm" href="mailto:gupta.tanush18@gmail.com">Email</a>
+    </div>
+  </div>
 
-          <h1 class="hero-headline">
-            Autonomous robotics, <span class="serif-dim">built from silicon to software.</span>
-          </h1>
+  <main id="top">
+    <!-- HERO: Balanced Editorial Composition + Portrait Glass Card + Highlights Strip -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-status">
+              <span class="status-dot"></span>
+              <span>Open to remote internships · Jaipur, India</span>
+            </span>
 
-          <p class="hero-description">
-            I am <strong>Tanush Gupta</strong> &mdash; engineering low-latency localized edge perception (<strong>kalAI</strong>), autonomous search-and-rescue UAV robotics (<strong>RESQDRONE</strong>), and resilient distributed software platforms.
-          </p>
+            <h1 class="hero-headline">Tanush Gupta <span class="dim">Robotics, AI &amp; full-stack</span></h1>
 
-          <div class="hero-buttons">
-            <a href="#work" class="btn btn-primary btn-lg">Inspect selected work &rarr;</a>
-            <a href="https://github.com/Tanush-Gupta1812" target="_blank" rel="noopener" class="btn btn-lg">GitHub repositories &nearr;</a>
-          </div>
-        </div>
+            <p class="hero-prism-sub">B.Tech Automation &amp; Robotics student at NIMS University Rajasthan and Founder of Kalor Tech. Shipping mobile apps on Google Play, autonomous UAV software, 3D CAD, and visual media.</p>
 
-        <!-- Right Content: Technical Visual Card -->
-        <div class="hero-visual-card">
-          <div class="card-topbar">
-            <div><span class="card-topbar-dot"></span> live telemetry &middot; kalor-tech.com</div>
-            <div>INT8 &middot; 60 FPS</div>
-          </div>
-          <div class="visual-content-space">
-            <div class="telemetry-node-card">
-              <div class="telemetry-node-title">
-                <span>// kalAI perception core</span>
-                <span>online</span>
-              </div>
-              <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-secondary); line-height:1.6; font-variant-numeric:tabular-nums;">
-                <code>&gt; RGB-D Depth Stream: 60 FPS Stereo</code><br/>
-                <code>&gt; INT8 Quantized Latency: 8.4ms</code><br/>
-                <code>&gt; Localized Cognition: Zero Cloud Tether</code>
-              </div>
-              <div class="telemetry-metric-row">
-                <div>
-                  <div class="metric-subval">Pipeline</div>
-                  <div>Edge AI</div>
-                </div>
-                <div>
-                  <div class="metric-subval">Spatial mesh</div>
-                  <div>3D Voxel</div>
-                </div>
-                <div>
-                  <div class="metric-subval">Failsafe</div>
-                  <div>Active</div>
-                </div>
-              </div>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary magnetic" href="#work">
+                <span>Explore work</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-secondary magnetic" href="#contact">Get in touch</a>
+            </div>
+
+            <div class="hero-links-row">
+              <a class="social-inline" href="https://github.com/Tanush-Gupta1812" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span>github.com/Tanush-Gupta1812</span>
+              </a>
+              <a class="social-inline" href="https://www.linkedin.com/in/tanush-gupta-865054413/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a class="social-inline" href="https://kalor-tech.com" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                <span>kalor-tech.com</span>
+              </a>
             </div>
           </div>
+
+          <div class="hero-showcase">
+            <a class="hero-project-pill" href="#work">
+              <div class="hero-pill-top">
+                <span class="badge-live"><span class="status-dot"></span>Live on Google Play</span>
+                <span>Kalor Tech · 2026</span>
+              </div>
+              <h2>kalAI · Precision Nutrition &amp; AI</h2>
+              <p>Flutter mobile &amp; web portal, multimodal meal vision, Gemini/Gemma + OpenAI coaching, FastAPI &amp; MSSQL.</p>
+            </a>
+            <a class="hero-project-pill" href="#work">
+              <div class="hero-pill-top">
+                <span class="badge-soft">Autonomous UAV</span>
+                <span>NIMS University · 2026</span>
+              </div>
+              <h2>RESQDRONE · Disaster Response</h2>
+              <p>YOLOv8 + FLIR thermal computer vision, Leaflet.js tactical GIS map, live avionics telemetry &amp; SITREP engine.</p>
+            </a>
+          </div>
         </div>
 
+        <div class="hero-stats" style="margin-top: clamp(28px, 4vw, 44px);">
+          <div class="hero-stat">
+            <strong>kalAI on Google Play</strong>
+            <span>Flutter · FastAPI · MSSQL</span>
+          </div>
+          <div class="hero-stat">
+            <strong>RESQDRONE UAV</strong>
+            <span>YOLOv8 · FLIR · Leaflet</span>
+          </div>
+          <div class="hero-stat">
+            <strong>2 Hackathons</strong>
+            <span>SIH 2026 · IDEAthon 3.0</span>
+          </div>
+          <div class="hero-stat">
+            <strong>4 Verified Certs</strong>
+            <span>IBM · Cisco · Udemy</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 01: SELECTED WORK -->
-    <section class="section-wrap" id="work">
-      <div class="container">
-        
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">// 01 &mdash; Selected work</div>
-            <h2 class="section-h2">Case studies &amp; systems</h2>
-          </div>
-          <p class="section-desc">
-            Autonomous robotics, localized edge computer vision, and scalable distributed web platforms.
-          </p>
+    <!-- SELECTED WORK -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="section-title">Selected work</h2>
+          <p class="section-desc">Production mobile software and autonomous robotics systems built end to end.</p>
         </div>
 
-        <!-- kalAI -->
-        <article class="case-card" id="kalai">
-          <div class="case-body">
-            <div>
-              <div class="case-meta-row">
-                <span class="case-tag">2024 &mdash; Present</span>
-                <span class="case-tag" style="color:var(--accent);">Flagship initiative</span>
-                <span>Edge Perception &middot; Neural Vision</span>
-              </div>
-              <h3 class="case-title">kalAI &mdash; Edge Intelligence Engine</h3>
-              <p class="case-summary">
-                An advanced initiative engineering low-latency localized edge AI and perception. Bridges multi-modal sensory hardware (stereo depth cameras, IMU telemetry) with quantized neural architectures &mdash; running real-time obstacle segmentation and spatial decision matrices directly on edge silicon without cloud dependencies.
-              </p>
-            </div>
-            <div>
-              <div class="case-specs-deck">
-                <div>
-                  <div class="spec-item-label">Inference latency</div>
-                  <div class="spec-item-val">&lt; 9.2 ms / frame</div>
+        <div class="work-stack">
+          <!-- Project 1: KALAI / Kalor Tech (Verified Live on Google Play) -->
+          <article class="glass-card work-card reveal" data-tilt>
+            <div class="work-content">
+              <div>
+                <div class="work-meta-top">
+                  <span class="badge-live"><span class="status-dot"></span>Live on Google Play</span>
+                  <span class="tabular">Jan 2026 to Present</span>
+                  <span>Founder, Kalor Tech</span>
                 </div>
-                <div>
-                  <div class="spec-item-label">Deployment target</div>
-                  <div class="spec-item-val">Micro-watt Edge Silicon</div>
-                </div>
-                <div>
-                  <div class="spec-item-label">Quantization</div>
-                  <div class="spec-item-val">INT8 Neural Weights</div>
-                </div>
+                <h3 class="work-title">kalAI: Precision Nutrition &amp; AI Health</h3>
+                <p class="work-summary">Cross-platform Flutter mobile app and web admin portal replacing manual calorie logging with multimodal meal vision, personalized coaching, and a clustered FastAPI backend.</p>
+                <ul class="work-highlights">
+                  <li>Real-time food photo pipeline estimating dish identity, portion weights, and macros.</li>
+                  <li>Conversational coach with 48-hour dietary context and Gemma, Gemini, and OpenAI failover.</li>
+                  <li>Async FastAPI with OAuth2 JWT, dual-channel Email/SMS OTP, MSSQL clustering, and RBAC.</li>
+                </ul>
               </div>
-              <div style="display:flex; gap:12px; align-items:center;">
-                <a href="https://kalor-tech.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit website &rarr;</a>
-                <a href="https://github.com/Tanush-Gupta1812/Kalor-Tech" target="_blank" rel="noopener" class="btn btn-sm">GitHub &nearr;</a>
-              </div>
-            </div>
-          </div>
-          <div class="case-blueprint-side">
-            <div class="blueprint-terminal">
-              <div style="color:var(--accent); margin-bottom:8px;">// kalAI dataflow pipeline</div>
-              <code>[Camera Stream: 60 FPS Stereo RGB-D]</code><br/>
-              <code>&nbsp;&nbsp;&darr; (Hardware DMA Ring Buffer)</code><br/>
-              <code>[Quantized Spatial Feature Extractor]</code><br/>
-              <code>&nbsp;&nbsp;&darr; (Zero-Copy Tensor Memory)</code><br/>
-              <code>[Localized Spatial Decision Matrix]</code>
-            </div>
-          </div>
-        </article>
 
-        <!-- RESQDRONE -->
-        <article class="case-card" id="resqdrone">
-          <div class="case-body">
-            <div>
-              <div class="case-meta-row">
-                <span class="case-tag">2024 &mdash; Present</span>
-                <span class="case-tag">Robotics &amp; CV</span>
-                <span>Autonomous UAV Navigation</span>
-              </div>
-              <h3 class="case-title">RESQDRONE &mdash; Autonomous Aerial Rescue</h3>
-              <p class="case-summary">
-                An autonomous drone system engineered for search-and-rescue reconnaissance in complex or GPS-denied environments. Powered by real-time computer vision detection and reactive 3D path-planning algorithms to locate targets and navigate hazard zones.
-              </p>
-            </div>
-            <div>
-              <div class="case-specs-deck">
-                <div>
-                  <div class="spec-item-label">Navigation system</div>
-                  <div class="spec-item-val">Visual Inertial Odometry</div>
-                </div>
-                <div>
-                  <div class="spec-item-label">Target recognition</div>
-                  <div class="spec-item-val">YOLO Target Classification</div>
-                </div>
-                <div>
-                  <div class="spec-item-label">Flight controller</div>
-                  <div class="spec-item-val">MAVLink / Python / C++</div>
+              <div>
+                <p class="spec-line">Flutter · Dart · FastAPI · MSSQL · Google GenAI · OpenAI · Docker</p>
+                <div class="work-actions">
+                  <a class="btn btn-primary btn-sm" href="https://kalor-tech.com" target="_blank" rel="noopener">
+                    <span>Visit kalor-tech.com</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/Tanush-Gupta1812" target="_blank" rel="noopener">GitHub</a>
                 </div>
               </div>
-              <div style="display:flex; gap:12px; align-items:center;">
-                <a href="https://github.com/Tanush-Gupta1812/RESQDRONE" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Inspect code &nearr;</a>
-                <a href="#contact" class="btn btn-sm">Inquire</a>
-              </div>
             </div>
-          </div>
-          <div class="case-blueprint-side">
-            <div class="blueprint-terminal">
-              <div style="color:var(--accent-cyan); margin-bottom:8px;">// RESQDRONE trajectory mesh</div>
-              <code>[Optical Flow + IMU Fusion Engine]</code><br/>
-              <code>&nbsp;&nbsp;&darr; (3D Voxel Occupancy Grid)</code><br/>
-              <code>[Real-Time Trajectory Optimization: A* + Bezier]</code><br/>
-              <code>&nbsp;&nbsp;&darr; (Sub-2ms PID Motor Command Loop)</code><br/>
-              <code>[Failsafe Safe-Descent Watchdog Active]</code>
-            </div>
-          </div>
-        </article>
 
-        <!-- Secondary Works -->
-        <div class="sec-projects-grid">
-          <article class="sec-project-card">
-            <div>
-              <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-bottom:12px;">
-                03 / Full-stack platform
+            <div class="work-visual">
+              <div class="kalai-stage">
+                <div class="kalai-layer">
+                  <div><strong>Client Layer</strong><span>Android, iOS &amp; RBAC Web Portal</span></div>
+                  <code>Flutter / Dart</code>
+                </div>
+                <div class="kalai-layer">
+                  <div><strong>Multimodal Vision</strong><span>Meal segmentation &amp; macro profiling</span></div>
+                  <code>Gemini / Gemma</code>
+                </div>
+                <div class="kalai-layer">
+                  <div><strong>Coaching Failover</strong><span>48h biometrics &amp; rolling context</span></div>
+                  <code>Multi-LLM</code>
+                </div>
+                <div class="kalai-layer">
+                  <div><strong>Core API &amp; Data</strong><span>OAuth2 JWT, OTP, live telemetry</span></div>
+                  <code>FastAPI / MSSQL</code>
+                </div>
               </div>
-              <h4 style="font-size:1.25rem; font-weight:500; margin-bottom:8px;">InkTwin</h4>
-              <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:20px;">
-                Full-stack web application built with React, TypeScript, and Django. Implements structured API endpoints, type-safe client state, and high-performance server processing.
-              </p>
-            </div>
-            <div>
-              <a href="https://github.com/Tanush-Gupta1812/InkTwin" target="_blank" rel="noopener" class="btn btn-sm">GitHub &nearr;</a>
             </div>
           </article>
 
-          <article class="sec-project-card">
-            <div>
-              <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-bottom:12px;">
-                04 / Financial analytics
+          <!-- Project 2: RESQDRONE with INTEGRATED Three.js 3D UAV Model -->
+          <article class="glass-card work-card reveal" data-tilt>
+            <div class="work-content">
+              <div>
+                <div class="work-meta-top">
+                  <span class="badge-soft">NIMS University</span>
+                  <span class="tabular">Sep 2026 to Present</span>
+                  <span>Autonomous UAV Command</span>
+                </div>
+                <h3 class="work-title">RESQDRONE: Disaster Response &amp; UAV Hub</h3>
+                <p class="work-summary">Full-stack autonomous UAV command center accelerating search-and-rescue operations across floods, earthquakes, and fires with dual-spectrum computer vision and tactical GIS.</p>
+                <ul class="work-highlights">
+                  <li>Ultralytics YOLOv8 and OpenCV fusing RGB optical video with thermal FLIR false-color feeds.</li>
+                  <li>Interactive Leaflet.js map with live drone vectors, triage pins, and drag-to-deploy sectors.</li>
+                  <li>Avionics telemetry for altitude, velocity, 16-point compass, 6S LiPo battery, and RTK GNSS.</li>
+                  <li>Algorithmic casualty triage engine and one-click SITREP report exports.</li>
+                </ul>
               </div>
-              <h4 style="font-size:1.25rem; font-weight:500; margin-bottom:8px;">Expency</h4>
-              <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:20px;">
-                Personal finance tracking platform featuring dynamic data visualizations, automated expense categorization, and zero-latency analytics dashboards.
-              </p>
+
+              <div>
+                <p class="spec-line">Python · FastAPI · YOLOv8 · OpenCV · React 19 · Vite · Leaflet.js</p>
+                <div class="work-actions">
+                  <a class="btn btn-primary btn-sm" href="https://github.com/Tanush-Gupta1812/RESQDRONE" target="_blank" rel="noopener">
+                    <span>Inspect repository</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </div>
             </div>
-            <div>
-              <a href="https://github.com/Tanush-Gupta1812/expency" target="_blank" rel="noopener" class="btn btn-sm">GitHub &nearr;</a>
+
+            <!-- Integrated 3D UAV Assembly directly inside the card -->
+            <div class="work-visual work-visual-drone" id="drone3dFrame" role="img" aria-label="Interactive 3D quadcopter drone model for RESQDRONE">
+              <canvas id="drone3dCanvas"></canvas>
+              <div class="hud-chip">
+                <span class="hud-status"><span class="status-dot"></span>RESQDRONE airframe</span>
+                <span class="tabular">Drag to orbit</span>
+              </div>
             </div>
           </article>
         </div>
-
       </div>
     </section>
 
-    <!-- SECTION 02: CAPABILITIES BENTO -->
-    <section class="section-wrap" id="capabilities">
-      <div class="container">
-        
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">// 02 &mdash; Capabilities</div>
-            <h2 class="section-h2">Engineering disciplines</h2>
-          </div>
-          <p class="section-desc">
-            Core domains where I architect, prototype, and ship hardened systems.
-          </p>
+    <!-- CAPABILITIES & WORKBENCH (Asymmetric Bento with integrated 3D CAD model) -->
+    <section class="section" id="capabilities">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="section-title">Capabilities &amp; tools</h2>
+          <p class="section-desc">Spanning software engineering, computer vision, 3D mechanical CAD, and video production.</p>
         </div>
 
         <div class="bento-grid">
-          <div class="bento-cell span-2">
-            <div class="bento-idx">01 / Systems &amp; perception</div>
-            <h3 class="bento-h3">Autonomous Robotics &amp; Computer Vision</h3>
-            <p class="bento-p">
-              Designing hardware-in-the-loop autonomous systems capable of executing localized perception, spatial mapping, and dynamic trajectory planning without cloud tethering.
-            </p>
-            <ul class="bento-checklist">
-              <li>Real-time object detection &amp; semantic segmentation pipelines (OpenCV, YOLO)</li>
-              <li>Sensor fusion bridging stereo depth cameras, IMU telemetry, and lidar meshes</li>
-              <li>Low-level embedded C/C++ control systems and deterministic safety watchdogs</li>
-            </ul>
-          </div>
-
-          <div class="bento-cell">
-            <div class="bento-idx">02 / Edge AI</div>
-            <h3 class="bento-h3">Localized Neural Inference</h3>
-            <p class="bento-p">
-              Model quantization (INT8/FP16) and execution runtime optimization for low-power edge compute boards (Nvidia Jetson, Raspberry Pi, ARM Cortex).
-            </p>
-            <ul class="bento-checklist">
-              <li>Micro-watt footprint optimization</li>
-              <li>Sub-10ms localized inference</li>
-              <li>Zero cloud dependency or data leakage</li>
-            </ul>
-          </div>
-
-          <div class="bento-cell">
-            <div class="bento-idx">03 / Web architecture</div>
-            <h3 class="bento-h3">Full-Stack Platforms</h3>
-            <p class="bento-p">
-              Building accessible, high-performance web applications with modern type-safe toolchains and resilient backend API architectures.
-            </p>
-            <ul class="bento-checklist">
-              <li>React, Next.js, and TypeScript frontend development</li>
-              <li>Django, Node.js, and PostgreSQL distributed backends</li>
-              <li>Clean architecture &amp; automated test coverage</li>
-            </ul>
-          </div>
-
-          <div class="bento-cell span-2">
-            <div class="bento-idx">04 / Cross-platform &amp; cloud</div>
-            <h3 class="bento-h3">Mobile Systems &amp; Cloud Deployment</h3>
-            <p class="bento-p">
-              Extending software systems across client devices and containerized cloud environments with clean continuous delivery pipelines.
-            </p>
-            <ul class="bento-checklist">
-              <li>Cross-platform mobile applications with Flutter and Dart for iOS and Android</li>
-              <li>Containerized microservices orchestration with Docker on Linux, AWS, and GCP</li>
-              <li>Bidirectional hardware telemetry via WebSockets and REST interfaces</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECTION 03: PROCESS -->
-    <section class="section-wrap" id="process">
-      <div class="container">
-        
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">// 03 &mdash; Process</div>
-            <h2 class="section-h2">How I build systems</h2>
-          </div>
-          <p class="section-desc">
-            A structured engineering methodology focused on reliability, measurable latency, and clean codebases.
-          </p>
-        </div>
-
-        <div class="process-row">
-          <div class="process-card">
-            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); margin-bottom:8px;">01 / Specification</div>
-            <h4 style="font-size:1rem; margin-bottom:6px;">Constraint Modeling</h4>
-            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55;">
-              Mapping physical, computational, and networking limitations. Establishing strict latency budgets, power caps, and system fail-safes.
-            </p>
-          </div>
-          <div class="process-card">
-            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); margin-bottom:8px;">02 / Architecture</div>
-            <h4 style="font-size:1rem; margin-bottom:6px;">Algorithmic Design</h4>
-            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55;">
-              Developing core mathematical and neural models in isolated simulation testbenches before integrating with hardware pipelines.
-            </p>
-          </div>
-          <div class="process-card">
-            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); margin-bottom:8px;">03 / Hardware loop</div>
-            <h4 style="font-size:1rem; margin-bottom:6px;">Silicon Integration</h4>
-            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55;">
-              Bridging software logic with real-world sensors, microcontrollers, and actuators through low-overhead C++ communication layers.
-            </p>
-          </div>
-          <div class="process-card">
-            <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); margin-bottom:8px;">04 / Hardening</div>
-            <h4 style="font-size:1rem; margin-bottom:6px;">Stress &amp; Delivery</h4>
-            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55;">
-              Subjecting systems to edge-case stress testing, containerized continuous deployment, and telemetry instrumentation for long-term reliability.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- SECTION 04: EXPERIENCE -->
-    <section class="section-wrap" id="experience">
-      <div class="container">
-        
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">// 04 &mdash; Track record</div>
-            <h2 class="section-h2">Experience &amp; milestones</h2>
-          </div>
-          <p class="section-desc">
-            Engineering roles and technical initiatives delivered over recent years.
-          </p>
-        </div>
-
-        <div class="timeline-list">
-          <div class="timeline-row">
-            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">2024 &mdash; Present</div>
+          <article class="glass-card bento-cell bento-7 reveal" data-tilt>
             <div>
-              <div style="font-size:1.05rem; font-weight:600; margin-bottom:4px;">Founder &amp; Systems Lead</div>
-              <div style="font-size:0.85rem; color:var(--accent); margin-bottom:8px;">RESQDRONE &amp; kalAI Initiative</div>
-              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.6;">
-                Architecting autonomous UAV navigation systems using computer vision and embedded C++. Engineering the kalAI localized edge perception engine for quantized spatial threat detection on micro-watt compute platforms.
-              </p>
+              <h3>Full-stack &amp; mobile engineering</h3>
+              <p>Production APIs, responsive web interfaces, and cross-platform mobile apps designed around clear contracts and fast data flow.</p>
             </div>
-            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); text-align:right;">
-              Edge AI &middot; ROS2 &middot; OpenCV
-            </div>
-          </div>
+            <dl class="spec-groups">
+              <div class="spec-group"><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Dart, C++, SQL</dd></div>
+              <div class="spec-group"><dt>Frontend</dt><dd>React 19, Vite, Flutter, Responsive HTML/CSS</dd></div>
+              <div class="spec-group"><dt>Backend</dt><dd>FastAPI, Node.js, Express.js, Django, Flask, REST, JWT</dd></div>
+              <div class="spec-group"><dt>Databases</dt><dd>MSSQL, PostgreSQL, MongoDB, MySQL, Redis, SQLite</dd></div>
+            </dl>
+          </article>
 
-          <div class="timeline-row">
-            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); font-variant-numeric:tabular-nums;">2024</div>
+          <article class="glass-card bento-cell bento-5 reveal">
             <div>
-              <div style="font-size:1.05rem; font-weight:600; margin-bottom:4px;">Full-Stack Engineer</div>
-              <div style="font-size:0.85rem; color:var(--accent); margin-bottom:8px;">Roborust Tech</div>
-              <p style="font-size:0.86rem; color:var(--text-secondary); line-height:1.6;">
-                Built and shipped the complete e-commerce and administrative portal for custom chipset hardware and maker tooling. Engineered storefront interfaces, database schemas, inventory controls, and order dispatch pipelines.
-              </p>
+              <h3>AI &amp; computer vision</h3>
+              <p>Applied object detection, multimodal food and thermal perception, and resilient LLM orchestration with graceful fallback.</p>
             </div>
-            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); text-align:right;">
-              React &middot; TypeScript &middot; Django
-            </div>
-          </div>
-        </div>
+            <dl class="spec-groups">
+              <div class="spec-group"><dt>Vision</dt><dd>Ultralytics YOLOv8, OpenCV, NumPy</dd></div>
+              <div class="spec-group"><dt>Models</dt><dd>Google GenAI (Gemini / Gemma), OpenAI</dd></div>
+              <div class="spec-group"><dt>Tooling</dt><dd>Docker, Git, GitHub, OAuth2, OTP</dd></div>
+            </dl>
+          </article>
 
-      </div>
-    </section>
-
-    <!-- SECTION 05: CONTACT -->
-    <section class="section-wrap" id="contact">
-      <div class="container">
-        
-        <div class="contact-box">
-          <div>
-            <div class="section-eyebrow">// 05 &mdash; Contact</div>
-            <h2 style="font-size:clamp(1.8rem, 3.2vw, 2.6rem); font-weight:600; margin-bottom:16px;">Let&rsquo;s engineer something remarkable</h2>
-            <p style="font-size:0.92rem; color:var(--text-secondary); line-height:1.65; margin-bottom:32px;">
-              Whether you are architecting an autonomous robotics solution, seeking specialized edge perception R&amp;D, or looking to build high-performance software &mdash; my inbox is open for select technical challenges.
-            </p>
-            <div style="display:flex; flex-direction:column; gap:12px;">
-              <div class="btn" style="justify-content:space-between; cursor:pointer;" onclick="copyEmailToClipboard()">
-                <span>gupta.tanush18@gmail.com</span>
-                <span style="color:var(--text-muted); font-size:0.75rem;">Copy</span>
+          <!-- Integrated 3D CAD Mechanical Assembly inside Siemens Design Center tile -->
+          <article class="glass-card bento-cad bento-7 reveal">
+            <div class="bento-cad-body">
+              <div>
+                <span class="badge-soft" style="margin-bottom: 12px;">Currently learning</span>
+                <h3 style="font-size: 20px; font-weight: 600; letter-spacing: -0.025em;">Siemens Design Center &amp; NX</h3>
+                <p style="margin-top: 8px; font-size: 14px; line-height: 1.58; color: var(--ink-secondary);">Developing 3D mechanical modeling, parametric part assemblies, and CAD workflows for robotics hardware enclosures and mechanisms.</p>
               </div>
-              <a href="https://github.com/Tanush-Gupta1812" target="_blank" rel="noopener" class="btn" style="justify-content:space-between;">
-                <span>@Tanush-Gupta1812 (GitHub)</span>
-                <span style="color:var(--text-muted);">&nearr;</span>
+              <p class="spec-line">Siemens Design Center · Siemens NX · 3D Modeling</p>
+            </div>
+            <div class="bento-cad-visual" id="cad3dFrame" role="img" aria-label="Interactive 3D parametric CAD assembly reacting to cursor">
+              <canvas id="cad3dCanvas"></canvas>
+            </div>
+          </article>
+
+          <article class="glass-card bento-cell bento-5 reveal">
+            <div>
+              <h3>Video editing &amp; visual craft</h3>
+              <p>Timeline pacing, color grading, compositing, and graphic asset design for product demos and technical storytelling.</p>
+            </div>
+            <p class="spec-line">DaVinci Resolve · Adobe Premiere Pro · Adobe Photoshop</p>
+          </article>
+
+          <article class="glass-card bento-cell bento-12 reveal">
+            <div class="lang-row">
+              <div>
+                <h3>Spoken languages</h3>
+                <p style="margin-top: 4px;">Clear communication across remote engineering teams.</p>
+              </div>
+              <div class="lang-pills">
+                <span class="lang-pill">English <small>Full professional</small></span>
+                <span class="lang-pill">Hindi <small>Native / bilingual</small></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS, EDUCATION & HACKATHONS -->
+    <section class="section" id="credentials">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="section-title">Education &amp; credentials</h2>
+          <p class="section-desc">Academic foundation, verified certifications, and hackathon sprints.</p>
+        </div>
+
+        <div class="cred-grid">
+          <article class="glass-card edu-card reveal" data-tilt>
+            <div class="edu-date tabular">Jul 2026 to Jun 2030</div>
+            <h3 class="edu-school">NIMS University Rajasthan</h3>
+            <p class="edu-degree">B.Tech in Automation and Robotics · Jaipur, India</p>
+
+            <div class="edu-divider"></div>
+
+            <div class="hackathon-list">
+              <div class="hackathon-item">
+                <strong>IDEAthon 3.0: Innovation &amp; Startup Carnival</strong>
+                <span>Oct 2026 · Ignite &amp; VentureX tracks · NSIIC &amp; eRoof, NIMS University</span>
+              </div>
+              <div class="hackathon-item">
+                <strong>Smart India Hackathon (SIH) 2026</strong>
+                <span>Sep 2026 · Internal sprint participant · NSIIC, NIMS University</span>
+              </div>
+            </div>
+          </article>
+
+          <ul class="cert-list reveal">
+            <li class="cert-row">
+              <div>
+                <h3>Fundamentals of AI</h3>
+                <p>Cognitive Class (IBM Skills Network) · AI Ethics &amp; core ML principles</p>
+              </div>
+              <div class="cert-meta">
+                <span>Oct 2026</span>
+                <a class="cert-link" href="https://cognitiveclass.ai/certificates/f1a031c6-bfb7-4add-a517-0b43cd978338" target="_blank" rel="noopener">Verify credential &nearr;</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div>
+                <h3>Introduction to Modern AI</h3>
+                <p>Cisco Networking Academy · LLMs, segmentation &amp; multimodal prompting</p>
+              </div>
+              <div class="cert-meta">
+                <span>Oct 2026</span>
+                <a class="cert-link" href="https://www.credly.com/badges/0c5857d3-d8ec-4d04-ac4a-5cbfe0ace5bf/linked_in_profile" target="_blank" rel="noopener">Credly badge &nearr;</a>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div>
+                <h3>Python for Computer Vision with OpenCV and Deep Learning</h3>
+                <p>Udemy · Computer Vision</p>
+              </div>
+              <div class="cert-meta">
+                <span>Completed</span>
+              </div>
+            </li>
+            <li class="cert-row">
+              <div>
+                <h3>The Complete Python Bootcamp From Zero to Hero</h3>
+                <p>Udemy · Python Programming</p>
+              </div>
+              <div class="cert-meta">
+                <span>Feb 2021</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="glass-card contact-shell reveal">
+          <div>
+            <h2 class="section-title">Get in touch</h2>
+            <p class="section-desc">Based in Jaipur, India and open to remote Full-Stack and Software Engineering internships, robotics collaborations, and scoped builds.</p>
+
+            <div class="contact-channels">
+              <button class="channel-row" type="button" id="copyEmailBtn">
+                <span class="channel-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>gupta.tanush18@gmail.com</span>
+                </span>
+                <span class="channel-hint" id="copyHint">Copy</span>
+              </button>
+
+              <a class="channel-row" href="https://github.com/Tanush-Gupta1812" target="_blank" rel="noopener">
+                <span class="channel-left">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  <span>github.com/Tanush-Gupta1812</span>
+                </span>
+                <span class="channel-hint">Open &nearr;</span>
               </a>
-              <a href="https://www.linkedin.com/in/tanush-gupta-865054413" target="_blank" rel="noopener" class="btn" style="justify-content:space-between;">
-                <span>Tanush Gupta (LinkedIn)</span>
-                <span style="color:var(--text-muted);">&nearr;</span>
+
+              <a class="channel-row" href="https://www.linkedin.com/in/tanush-gupta-865054413/" target="_blank" rel="noopener">
+                <span class="channel-left">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                  <span>linkedin.com/in/tanush-gupta-865054413</span>
+                </span>
+                <span class="channel-hint">Open &nearr;</span>
               </a>
             </div>
           </div>
 
-          <div>
-            <form onsubmit="handleInquirySubmit(event)" style="display:flex; flex-direction:column; gap:14px;">
-              <div>
-                <label for="inputName" style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); display:block; margin-bottom:4px;">Name</label>
-                <input type="text" id="inputName" required class="btn" style="width:100%; text-align:left; background:var(--bg-card);" placeholder="Your name" />
-              </div>
-              <div>
-                <label for="inputEmail" style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); display:block; margin-bottom:4px;">Email</label>
-                <input type="email" id="inputEmail" required class="btn" style="width:100%; text-align:left; background:var(--bg-card);" placeholder="your@email.com" />
-              </div>
-              <div>
-                <label for="inputMsg" style="font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); display:block; margin-bottom:4px;">Project details</label>
-                <textarea id="inputMsg" required class="btn" style="width:100%; height:110px; text-align:left; resize:vertical; background:var(--bg-card);" placeholder="Describe the problem space or engineering scope..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary" style="justify-content:center; padding:12px;">Send inquiry &rarr;</button>
-            </form>
-          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="field">
+              <label for="inputName">Your name</label>
+              <input id="inputName" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="inputEmail">Email</label>
+              <input id="inputEmail" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="inputMsg">Message</label>
+              <textarea id="inputMsg" name="message" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="justify-self: start;">Send message</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
         </div>
-
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>&copy; 2024&ndash;2027 <strong>Tanush Gupta</strong> &middot; Silicon to software</div>
-      <div style="display:flex; gap:20px;">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Tanush Gupta · Jaipur, India</span>
+      <div class="footer-links">
         <a href="https://github.com/Tanush-Gupta1812" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/tanush-gupta-865054413" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:gupta.tanush18@gmail.com">Email</a>
-        <a href="#" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">Top &uarr;</a>
+        <a href="https://www.linkedin.com/in/tanush-gupta-865054413/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://kalor-tech.com" target="_blank" rel="noopener">Kalor Tech</a>
+        <a href="#top">Top &uarr;</a>
       </div>
     </div>
   </footer>
 
-  <div class="toast-pill" id="toastPill">Email copied to clipboard</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- UI, Theme, Whole-Page Prism Cursor Circle, Pointer Physics & Accessibility -->
   <script>
-    // Live Clock
-    function updateClock() {
-      const now = new Date();
-      const istString = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
-      const el = document.getElementById('live-clock');
-      if (el) el.textContent = 'IST ' + istString;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const root = document.documentElement;
+      const isDarkNow = () => {
+        const attr = root.getAttribute('data-theme');
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      };
 
-    // Mobile Navigation Drawer
-    function toggleMobileNav(open) {
-      const drawer = document.getElementById('mobileDrawer');
-      const overlay = document.getElementById('drawerOverlay');
-      if (open) {
-        drawer.classList.add('open');
-        overlay.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      } else {
-        drawer.classList.remove('open');
-        overlay.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-    }
-
-    // 1-Click Email Copy with Toast
-    function copyEmailToClipboard() {
-      const email = 'gupta.tanush18@gmail.com';
-      navigator.clipboard.writeText(email).then(() => {
-        showToast('✓ ' + email + ' copied');
-        const btn = document.getElementById('copyEmailBtnText');
-        if (btn) {
-          btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = 'Copy email'; }, 2000);
+      // --- Theme Icon Sync ---
+      const sunIcon = document.getElementById('themeIconSun');
+      const moonIcon = document.getElementById('themeIconMoon');
+      const syncThemeUI = () => {
+        const dark = isDarkNow();
+        if (sunIcon && moonIcon) {
+          sunIcon.style.display = dark ? 'block' : 'none';
+          moonIcon.style.display = dark ? 'none' : 'block';
         }
-      }).catch(() => {
-        window.location.href = 'mailto:' + email;
+        window.dispatchEvent(new CustomEvent('tg-theme-change', { detail: { dark } }));
+      };
+
+      document.getElementById('themeToggle')?.addEventListener('click', () => {
+        const next = isDarkNow() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('tg-theme', next); } catch {}
+        syncThemeUI();
       });
-    }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toastPill');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    }
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (!root.getAttribute('data-theme')) {
+          syncThemeUI();
+        }
+      });
 
-    // Direct Contact Form Submission
-    function handleInquirySubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('inputName').value.trim();
-      const email = document.getElementById('inputEmail').value.trim();
-      const msg = document.getElementById('inputMsg').value.trim();
-      window.location.href = `mailto:gupta.tanush18@gmail.com?subject=Project Inquiry: ${encodeURIComponent(name)}&body=From: ${encodeURIComponent(name)} (${encodeURIComponent(email)})\n\n${encodeURIComponent(msg)}`;
-    }
+      syncThemeUI();
+
+      // --- Mobile Sheet ---
+      const sheet = document.getElementById('mobileSheet');
+      const setSheet = (open) => {
+        if (!sheet) return;
+        sheet.classList.toggle('open', open);
+        sheet.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      document.getElementById('menuOpenBtn')?.addEventListener('click', () => setSheet(true));
+      document.getElementById('menuCloseBtn')?.addEventListener('click', () => setSheet(false));
+      document.querySelectorAll('[data-close-sheet]').forEach((a) => a.addEventListener('click', () => setSheet(false)));
+
+      // --- IntersectionObserver Scroll Reveals ---
+      const reveals = document.querySelectorAll('.reveal');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          }
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach((el) => io.observe(el));
+      }
+
+      // --- Generate True Radial Convex Prism Displacement Map ---
+      const mapEl = document.getElementById('prismMapImg');
+      if (mapEl) {
+        const size = 128;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(size, size);
+        const half = (size - 1) / 2;
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const nx = (x - half) / half;
+            const ny = (y - half) / half;
+            const d = Math.hypot(nx, ny);
+            // Middle ~34% is true (no warp); outer band bends smoothly toward center
+            let mag = 0;
+            if (d > 0.34 && d <= 1) {
+              const t = (d - 0.34) / 0.66;
+              mag = Math.pow(t, 1.85);
+            }
+            const ux = d > 0 ? nx / d : 0;
+            const uy = d > 0 ? ny / d : 0;
+            // Bend inward along radial normal
+            const r = Math.round(128 - ux * mag * 127);
+            const g = Math.round(128 - uy * mag * 127);
+            const i = (y * size + x) * 4;
+            img.data[i] = Math.max(0, Math.min(255, r));
+            img.data[i + 1] = Math.max(0, Math.min(255, g));
+            img.data[i + 2] = 128;
+            img.data[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        const dataUrl = c.toDataURL('image/png');
+        mapEl.setAttribute('href', dataUrl);
+        mapEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', dataUrl);
+      }
+
+      // --- Smooth Pointer Aura, Whole-Page Prism Circle & Card Sheen ---
+      const aura = document.getElementById('cursorAura');
+      const prism = document.getElementById('prismCursor');
+      let px = -999, py = -999, ax = -999, ay = -999, cx = -120, cy = -120;
+      let isHoveringInteractive = false;
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        document.body.classList.add('has-pointer');
+        px = e.clientX;
+        py = e.clientY;
+        const interactive = e.target.closest?.('a, button, input, textarea, [data-tilt]');
+        isHoveringInteractive = Boolean(interactive);
+        if (prism) prism.classList.toggle('is-hover', isHoveringInteractive);
+
+        const card = e.target.closest?.('.glass-card');
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        document.body.classList.remove('has-pointer');
+      });
+
+      if (!reducedMotion && (aura || prism)) {
+        const tickCursor = () => {
+          ax += (px - ax) * 0.1;
+          ay += (py - ay) * 0.1;
+          cx += (px - cx) * 0.22;
+          cy += (py - cy) * 0.22;
+          if (aura) aura.style.transform = `translate3d(${ax - 240}px, ${ay - 240}px, 0)`;
+          if (prism) prism.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+          requestAnimationFrame(tickCursor);
+        };
+        requestAnimationFrame(tickCursor);
+      }
+
+      // Subtle magnetic hover pull on primary hero buttons
+      if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.magnetic').forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+            btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.transform = '';
+          });
+        });
+      }
+
+      // --- Toast & Copy Email ---
+      const toast = document.getElementById('toast');
+      const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+      };
+
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const copyHint = document.getElementById('copyHint');
+      copyBtn?.addEventListener('click', () => {
+        const email = 'gupta.tanush18@gmail.com';
+        navigator.clipboard?.writeText(email).then(() => {
+          showToast('Email copied');
+          if (copyHint) {
+            copyHint.textContent = 'Copied';
+            setTimeout(() => { copyHint.textContent = 'Copy'; }, 1800);
+          }
+        }).catch(() => {
+          window.location.href = 'mailto:' + email;
+        });
+      });
+
+      // --- Contact Form (honest mailto draft handoff) ---
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inputName').value.trim();
+        const email = document.getElementById('inputEmail').value.trim();
+        const msg = document.getElementById('inputMsg').value.trim();
+        if (status) status.textContent = 'Opening your email app with the drafted message.';
+        window.location.href = `mailto:gupta.tanush18@gmail.com?subject=${encodeURIComponent('Portfolio inquiry from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + msg)}`;
+      });
+    })();
+  </script>
+
+  <!-- Integrated Three.js 3D Models (Hero Gimbal, RESQDRONE UAV, Siemens CAD Assembly) -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDark = () => {
+      const a = document.documentElement.getAttribute('data-theme');
+      if (a === 'dark') return true;
+      if (a === 'light') return false;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    };
+
+    const makeRenderer = (canvas) => {
+      const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      r.toneMapping = THREE.ACESFilmicToneMapping;
+      r.toneMappingExposure = 1.08;
+      r.outputColorSpace = THREE.SRGBColorSpace;
+      return r;
+    };
+
+    const attachResize = (container, camera, renderer) => {
+      const ro = new ResizeObserver(([entry]) => {
+        const { width, height } = entry.contentRect;
+        if (!width || !height) return;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height, false);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      });
+      ro.observe(container);
+      return ro;
+    };
+
+    const themeListeners = [];
+    window.addEventListener('tg-theme-change', (e) => {
+      for (const fn of themeListeners) fn(e.detail.dark);
+    });
+
+    // Global normalized cursor for gentle reactive motion
+    const cursor = { x: 0, y: 0 };
+    window.addEventListener('pointermove', (e) => {
+      cursor.x = (e.clientX / window.innerWidth) * 2 - 1;
+      cursor.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    }, { passive: true });
+
+    // =====================================================================
+    // 1. RESQDRONE: Integrated Interactive Quadcopter UAV Assembly
+    // =====================================================================
+    (() => {
+      const frame = document.getElementById('drone3dFrame');
+      const canvas = document.getElementById('drone3dCanvas');
+      if (!frame || !canvas) return;
+
+      const renderer = makeRenderer(canvas);
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+      const camera = new THREE.PerspectiveCamera(40, frame.clientWidth / Math.max(frame.clientHeight, 1), 0.1, 100);
+      camera.position.set(3.2, 2.2, 3.8);
+      renderer.setSize(frame.clientWidth, frame.clientHeight, false);
+
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.enableZoom = false;
+      controls.enablePan = false;
+
+      const key = new THREE.DirectionalLight(0xffffff, 2.2);
+      key.position.set(4, 6, 5);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0x2997ff, 1.2);
+      fill.position.set(-4, -2, -3);
+      scene.add(fill);
+
+      const drone = new THREE.Group();
+      scene.add(drone);
+
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x1d2028, metalness: 0.72, roughness: 0.35 });
+      const armMat = new THREE.MeshStandardMaterial({ color: 0x525866, metalness: 0.85, roughness: 0.28 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0x0071e3, metalness: 0.5, roughness: 0.3 });
+      const rotorMat = new THREE.MeshStandardMaterial({ color: 0x2997ff, transparent: true, opacity: 0.35, metalness: 0.2, roughness: 0.2 });
+
+      // Central fuselage
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.26, 1.35), frameMat);
+      drone.add(body);
+
+      const topDome = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.5, 0.14, 24), armMat);
+      topDome.position.y = 0.2;
+      drone.add(topDome);
+
+      // Front thermal/RGB gimbal pod
+      const camPod = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 24), accentMat);
+      camPod.position.set(0, -0.22, 0.48);
+      drone.add(camPod);
+
+      // 4 X-arms + motors + spinning rotors
+      const rotors = [];
+      const corners = [
+        [-1.1, 0, -1.1],
+        [1.1, 0, -1.1],
+        [-1.1, 0, 1.1],
+        [1.1, 0, 1.1],
+      ];
+      corners.forEach(([x, y, z], idx) => {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 1.56), armMat);
+        arm.position.set(x * 0.5, y, z * 0.5);
+        arm.rotation.y = Math.atan2(x, z);
+        drone.add(arm);
+
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.2, 20), frameMat);
+        motor.position.set(x, 0.09, z);
+        drone.add(motor);
+
+        const guard = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.024, 12, 40), idx >= 2 ? accentMat : armMat);
+        guard.rotation.x = Math.PI / 2;
+        guard.position.set(x, 0.18, z);
+        drone.add(guard);
+
+        const bladeGroup = new THREE.Group();
+        bladeGroup.position.set(x, 0.21, z);
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.015, 0.08), rotorMat);
+        bladeGroup.add(blade);
+        const disk = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.008, 32), rotorMat);
+        bladeGroup.add(disk);
+        drone.add(bladeGroup);
+        rotors.push(bladeGroup);
+      });
+
+      const applyTheme = (dark) => {
+        frameMat.color.setHex(dark ? 0x222630 : 0x2c303a);
+        armMat.color.setHex(dark ? 0xb4bac6 : 0x646c7a);
+        accentMat.color.setHex(dark ? 0x2997ff : 0x0071e3);
+        rotorMat.color.setHex(dark ? 0x2997ff : 0x0071e3);
+      };
+      applyTheme(isDark());
+      themeListeners.push(applyTheme);
+
+      attachResize(frame, camera, renderer);
+
+      const clock = new THREE.Clock();
+      renderer.setAnimationLoop(() => {
+        const t = clock.getElapsedTime();
+        if (!reducedMotion) {
+          drone.position.y = Math.sin(t * 1.4) * 0.1;
+          drone.rotation.z = -cursor.x * 0.12;
+          drone.rotation.x = cursor.y * 0.09;
+          drone.rotation.y = Math.sin(t * 0.3) * 0.25;
+          for (let i = 0; i < rotors.length; i++) {
+            rotors[i].rotation.y = t * (i % 2 === 0 ? 18 : -18);
+          }
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      });
+    })();
+
+    // =====================================================================
+    // 3. SIEMENS DESIGN CENTER: Parametric CAD Torus + Wireframe Assembly
+    // =====================================================================
+    (() => {
+      const frame = document.getElementById('cad3dFrame');
+      const canvas = document.getElementById('cad3dCanvas');
+      if (!frame || !canvas) return;
+
+      const renderer = makeRenderer(canvas);
+      const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+      const camera = new THREE.PerspectiveCamera(36, frame.clientWidth / Math.max(frame.clientHeight, 1), 0.1, 100);
+      camera.position.set(0, 0.2, 4.4);
+      renderer.setSize(frame.clientWidth, frame.clientHeight, false);
+
+      const key = new THREE.DirectionalLight(0xffffff, 2.0);
+      key.position.set(3, 4, 5);
+      scene.add(key);
+
+      const knotGeo = new THREE.TorusKnotGeometry(0.95, 0.26, 128, 24, 2, 3);
+      const solidMat = new THREE.MeshStandardMaterial({ color: 0xbac0cc, metalness: 0.88, roughness: 0.22 });
+      const solid = new THREE.Mesh(knotGeo, solidMat);
+      scene.add(solid);
+
+      const wireMat = new THREE.MeshBasicMaterial({ color: 0x0071e3, wireframe: true, transparent: true, opacity: 0.22 });
+      const wire = new THREE.Mesh(new THREE.TorusKnotGeometry(0.98, 0.28, 48, 12, 2, 3), wireMat);
+      scene.add(wire);
+
+      const applyTheme = (dark) => {
+        solidMat.color.setHex(dark ? 0xcbd0da : 0x5f6675);
+        wireMat.color.setHex(dark ? 0x2997ff : 0x0071e3);
+      };
+      applyTheme(isDark());
+      themeListeners.push(applyTheme);
+
+      attachResize(frame, camera, renderer);
+
+      const clock = new THREE.Clock();
+      renderer.setAnimationLoop(() => {
+        const t = clock.getElapsedTime();
+        if (!reducedMotion) {
+          solid.rotation.y = wire.rotation.y = t * 0.28 + cursor.x * 0.5;
+          solid.rotation.x = wire.rotation.x = t * 0.14 - cursor.y * 0.35;
+        }
+        renderer.render(scene, camera);
+      });
+    })();
   </script>
 </body>
 </html>
